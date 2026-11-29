@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LPpetopo5 · Petopo: Canine underwater treadmill for veterinary clinics and rehabilitation centres</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#003049; --deep:#00263b; --abyss:#001a29; --foam:#f3faf8; --mint:#85c7b5; --pale:#d3ece4;
+  --green:#0b906a; --green-d:#087354; --coral:#fa8669; --sun:#fbbb00; --ink-soft:#28495c; --mist:#bcd5dc;
+  --pad:clamp(16px,4vw,64px); --top:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--top)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--navy);background:var(--deep);line-height:1.45;font-size:17px}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+h1,h2{font-stretch:64%;font-weight:900;letter-spacing:-.002em;text-wrap:balance}
+h1{font-size:clamp(44px,5.7vw,96px);line-height:.94}
+h2{font-size:clamp(40px,5.2vw,82px);line-height:.95;max-width:15em}
+h3{font-stretch:112%;font-weight:800;font-size:20px;line-height:1.2}
+.eyebrow{font-weight:700;font-size:15px;margin-bottom:12px;color:var(--green-d)}
+.body{font-size:clamp(17px,1.35vw,21px);max-width:34em;margin-top:18px;text-wrap:pretty}
+.note{font-size:14.5px;max-width:42em;line-height:1.45;opacity:.9}
+.small{font-size:13.5px;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;border-radius:4px;border:2px solid transparent;font-weight:800;font-size:16px;line-height:1.2;text-decoration:none;text-align:center}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-coral{background:var(--coral);color:var(--navy)}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff;background:none}
+.btn:hover{filter:brightness(1.08);text-decoration:underline;text-underline-offset:4px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--foam);height:var(--top);display:flex;align-items:center;gap:26px;padding:0 var(--pad);box-shadow:0 1px 0 rgba(0,48,73,.16)}
+.logo{flex:none;display:flex;align-items:center;min-height:44px}
+.logo img{height:32px;width:auto}
+.origin{font-size:13.5px;line-height:1.3;max-width:15em;color:#34423f;padding-left:22px;border-left:1px solid #cfd4d3}
+.contact{margin-left:auto;display:flex;align-items:center;gap:20px;white-space:nowrap}
+.contact a:not(.btn){text-decoration:none;display:flex;align-items:center;min-height:44px}
+.tel{font-stretch:75%;font-weight:850;font-size:25px;font-variant-numeric:tabular-nums}
+.contact .mail{font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--green)}
+.contact .btn{min-height:44px;font-size:14.5px;padding:6px 18px}
+
+/* s01: title across, film and words, then the waterline carries the buying path */
+.hero{display:grid;grid-template-columns:minmax(0,63fr) minmax(0,37fr);grid-template-areas:"title title" "film say" "water water";background:var(--deep);color:#fff;min-height:calc(100svh - var(--top))}
+.hero-title{grid-area:title;background:var(--foam);color:var(--navy);padding:18px var(--pad) 20px}
+.hero-title .eyebrow{margin-bottom:8px}
+.hero-title h1{max-width:17.5em}
+.hero-film{grid-area:film;position:relative;min-height:340px;background:#0c1114;overflow:hidden}
+.hero-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 8%}
+figcaption{font-size:14px}
+.hero-film figcaption{position:absolute;left:0;bottom:0;background:var(--navy);padding:11px 18px 11px var(--pad);max-width:92%}
+.hero-film figcaption b{display:block;font-stretch:112%;font-weight:800;font-size:17px}
+.pause{position:absolute;right:12px;top:12px;min-width:66px;min-height:44px;border:0;border-radius:4px;background:rgba(0,38,59,.85);color:#fff;font-size:13px;z-index:2}
+.hero-say{grid-area:say;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:20px var(--pad) 20px 40px}
+.hero-say .body{margin:0}
+.proofs{align-self:stretch}
+.proofs li{font-stretch:75%;font-weight:800;font-size:clamp(21px,1.9vw,29px);line-height:1.12;padding:10px 0;border-top:2px solid var(--mint)}
+.hero-say .note{color:var(--mist);font-size:13.5px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.hero-price b{display:block;font-stretch:70%;font-weight:900;font-size:30px;line-height:1;white-space:nowrap}
+.hero-price small{display:block;max-width:11.5em;font-size:12.5px;line-height:1.3;color:var(--mist);margin-top:3px}
+.waterline{grid-area:water;min-width:0;background:var(--deep)}
+.waterline video{width:100%;height:92px;object-fit:cover;object-position:50% 76%}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.35);padding-top:2px}
+.path a{background:var(--deep);color:#fff;text-decoration:none;padding:13px 18px 14px;min-height:88px}
+.path a:first-child{padding-left:var(--pad)}
+.path a:hover,.path a:focus-visible{background:var(--coral);color:var(--navy)}
+.path b{display:block;font-stretch:75%;font-weight:850;font-size:clamp(20px,1.75vw,27px);line-height:1.08}
+.path small{display:block;font-size:13px;line-height:1.3;margin-top:5px;opacity:.88}
+
+/* s02: three moments, unequal frames */
+.moments{background:var(--deep);color:#fff;padding:clamp(56px,7vw,120px) var(--pad)}
+.moments .eyebrow,.between .eyebrow,.price .eyebrow,.enquiry .eyebrow,.inuse .eyebrow,.notfor .eyebrow{color:var(--mint)}
+.moments .body{color:var(--mist)}
+.scenes{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr);gap:20px;margin-top:48px;align-items:start}
+.scenes img{width:100%;object-fit:cover;height:clamp(320px,36vw,560px)}
+.scenes li:nth-child(1) img{object-position:60% 50%}
+.scenes li:nth-child(2){padding-top:64px}
+.scenes li:nth-child(3){padding-top:128px}
+.scenes li:nth-child(2) img{object-position:30% 50%}
+.scenes h3{font-stretch:64%;font-size:clamp(32px,3.2vw,50px);font-weight:900;color:var(--coral);margin-top:16px;line-height:1}
+.scenes p{font-size:19px;margin-top:8px;max-width:22em}
+
+.scenes p::first-letter,.steps p::first-letter{text-transform:uppercase}
+
+/* s03: the chamber, photo bleeding left, drawing to scale */
+.chamber{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);background:var(--foam)}
+.chamber-photo{position:relative;min-height:600px}
+.chamber-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.chamber-photo figcaption{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;padding:12px 20px;max-width:90%}
+.chamber-text{padding:clamp(48px,5.5vw,96px) var(--pad);display:flex;flex-direction:column;align-items:flex-start}
+.chamber h2{font-size:clamp(38px,4.2vw,66px)}
+.draw{width:100%;max-width:760px;margin-top:34px;height:auto}
+.draw .shell{fill:#fff;stroke:var(--navy);stroke-width:3}
+.draw .belt{fill:var(--pale);stroke:var(--green);stroke-width:2}
+.draw .wave{fill:none;stroke:var(--green);stroke-width:3}
+.draw .dim path{stroke:var(--navy);stroke-width:1.4;fill:none}
+.draw .dim text{fill:var(--navy);font-family:Archivo,sans-serif;font-weight:800;font-size:21px;font-variation-settings:"wdth" 75}
+.sizes{align-self:stretch;margin-top:22px}
+.sizes div{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;align-items:baseline;border-top:1px solid #b9d3cb;padding:9px 0}
+.sizes dt{font-size:15px}
+.sizes dd{font-stretch:75%;font-weight:850;font-size:24px;font-variant-numeric:tabular-nums}
+.extras{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 26px}
+.extras li{background:var(--pale);padding:12px 16px}
+.extras b{display:block;font-size:15px}
+.extras span{font-stretch:85%;font-size:15px}
+.chamber .note{margin-top:14px;color:var(--ink-soft)}
+
+/* s04: between patients */
+.between{background:var(--abyss);color:#fff;padding:clamp(56px,7vw,112px) var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 28px}
+.between .intro{grid-column:1/-1}
+.between .body{color:var(--mist)}
+.between-media{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.clip{position:relative;background:#0c1114;overflow:hidden}
+.clip video{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.clip figcaption{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;padding:9px 16px}
+.panel-photo{width:100%;height:0;min-height:100%;object-fit:cover}
+.times{grid-column:1/8;display:grid;gap:14px;align-content:start}
+.times li{font-size:19px;line-height:1.55;padding:22px 26px;text-wrap:pretty}
+.times strong{font-stretch:64%;font-weight:900;font-size:2.35em;line-height:1;white-space:nowrap}
+.times li:first-child{background:var(--coral);color:var(--navy)}
+.times li+li{border:2px solid rgba(255,255,255,.35)}
+.auto{grid-column:8/-1}
+.auto li{padding:15px 0;border-top:1px solid rgba(255,255,255,.28);font-size:18px}
+.between .note{grid-column:1/-1;color:var(--mist)}
+
+/* s05: specification sheet on mint */
+.specs{background:var(--mint);padding:clamp(56px,7vw,112px) var(--pad);display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:40px 56px;align-items:start}
+.specs .intro{grid-column:1/-1}
+.specs .eyebrow{color:var(--navy)}
+.specs h3{padding-bottom:12px}
+.who li{font-stretch:75%;font-weight:800;font-size:25px;line-height:1.15;padding:11px 0;border-top:2px solid var(--navy)}
+.who img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;margin-top:18px}
+.ranges dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 20px;border-top:2px solid var(--navy);padding:10px 0}
+.ranges dt{font-weight:700;font-size:18px}
+.ranges dt span{font-weight:500}
+.ranges dd{font-stretch:62%;font-weight:900;font-size:clamp(56px,7.4vw,118px);line-height:.92;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ranges dd.extra{grid-column:1/-1;font-stretch:100%;font-weight:500;font-size:15px;white-space:normal;line-height:1.4;text-align:right;padding-top:6px}
+.build{grid-column:2}
+.build ul{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.build li{background:var(--navy);color:#fff;padding:18px 20px;font-stretch:75%;font-weight:800;font-size:23px;line-height:1.15}
+.specs .note{grid-column:1/-1;opacity:1}
+
+/* s06: room check */
+.room{background:var(--green-d);color:#fff;display:grid;grid-template-columns:minmax(340px,38fr) minmax(0,62fr);grid-template-areas:"intro photo" "form result"}
+.room .intro{grid-area:intro;padding:clamp(56px,6vw,96px) var(--pad) 36px;background:var(--foam);color:var(--navy)}
+.room-form{grid-area:form;background:var(--pale);color:var(--navy);padding:34px var(--pad) 40px}
+.fields{display:grid;gap:10px;margin-top:18px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 170px;align-items:center;gap:14px;font-weight:700;font-size:16px}
+input[type=number]{-moz-appearance:textfield}
+input::-webkit-inner-spin-button{-webkit-appearance:none}
+.field small{display:block;font-weight:500;font-size:13px;line-height:1.3;color:var(--ink-soft);margin-top:2px}
+.field input{width:100%;min-width:0;height:56px;border:2px solid var(--navy);border-radius:3px;background:#fff;padding:0 12px;font-stretch:75%;font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
+.ticks{border:0;margin-top:24px}
+.ticks legend{font-weight:800;margin-bottom:4px}
+.ticks label{display:flex;gap:12px;align-items:center;min-height:48px;font-size:15px;line-height:1.3;border-top:1px solid #9fc7ba;padding:8px 0;cursor:pointer}
+.ticks input{width:22px;height:22px;flex:none;accent-color:var(--green-d)}
+.room-result{grid-area:result;background:var(--green-d);padding:22px var(--pad) 36px 28px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.plan{position:relative;align-self:stretch;flex:1;min-height:420px}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.plan svg text{font-family:Archivo,sans-serif;fill:#fff;font-variation-settings:"wdth" 66;font-weight:800}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13.5px;margin:6px 0 14px}
+.key span::before{content:"";display:inline-block;width:26px;vertical-align:middle;margin-right:8px;border-top:3px dashed var(--sun)}
+.key .you::before{border-top:3px solid #fff}
+.room-form .verdict{margin:14px 0 0}
+.verdict{align-self:stretch;background:#fff;color:var(--navy);padding:16px 18px;font-weight:700;font-size:18px;line-height:1.35;min-height:82px;display:flex;align-items:center;margin-bottom:14px}
+.verdict[data-s=ok]{background:var(--sun)}
+.verdict[data-s=no]{background:var(--coral)}
+.verdict[data-s=part]{background:var(--pale)}
+.room-result .small{margin-top:8px}
+.room-photo{grid-area:photo;position:relative;min-height:520px}
+.room-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.room-photo .note{position:absolute;right:0;bottom:0;background:var(--navy);color:#fff;padding:16px var(--pad) 16px 22px;max-width:34em;opacity:1}
+
+/* s07: price and configurator */
+.price{background:var(--deep);color:#fff;padding:clamp(56px,7vw,112px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"intro photo" "config sum";gap:40px 48px}
+.price .intro{grid-area:intro;align-self:center}
+.price .body{color:var(--mist)}
+.price-photo{grid-area:photo;height:340px}
+.price-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.config{grid-area:config;min-width:0}
+.config h3{padding-bottom:14px}
+.base{background:var(--foam);color:var(--navy);padding:18px 22px}
+.base p{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;font-size:20px}
+.base em{font-style:normal;font-stretch:70%;font-weight:900;font-size:34px;white-space:nowrap}
+.base ul{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:6px;font-size:14.5px}
+.base li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--green);margin-right:8px}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;margin-top:24px}
+.groups fieldset{border:0;border-top:3px solid rgba(255,255,255,.28);min-width:0;padding-top:8px}
+.groups fieldset.inside{border-top-color:var(--coral)}
+.groups legend{float:left;width:100%;font-weight:800;color:var(--mint);padding-bottom:4px}
+.groups .inside legend{color:var(--coral)}
+.opt{clear:both;display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}
+.opt input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid rgba(255,255,255,.65);border-radius:3px;flex:none;display:grid;place-content:center;cursor:pointer}
+.opt input:checked{background:var(--coral);border-color:var(--coral)}
+.opt input:checked::after{content:"";width:11px;height:6px;border:solid var(--navy);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.opt span{flex:1;min-width:0}
+.opt em{font-style:normal;font-stretch:80%;color:var(--mist);white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt:has(input:checked) em{color:#fff;font-weight:800}
+.more{display:none}
+.sum{grid-area:sum;align-self:start;position:sticky;top:calc(var(--top) + 20px);display:flex;flex-direction:column;gap:12px;background:var(--navy);padding:26px}
+.sum .label{font-weight:700;color:var(--mint)}
+.total{font-stretch:62%;font-weight:900;font-size:66px;line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.count{font-size:14px;color:var(--mist);min-height:2.8em}
+.lease{border-top:1px solid rgba(255,255,255,.28);padding-top:14px;margin-top:4px;font-size:15px}
+.terms{font-size:12.5px;line-height:1.45;color:var(--mist)}
+
+/* s08: the investment, on coral */
+.invest{background:var(--coral);padding:clamp(56px,7vw,112px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "calc" "ledger" "end";gap:36px;align-content:start}
+.invest .intro{grid-area:intro}
+.invest .eyebrow{color:var(--navy)}
+.ledger{grid-area:ledger;max-width:980px}
+.ledger li{border-top:2px solid var(--navy);padding:14px 0;font-size:18px}
+.ledger li:nth-child(n+2){font-stretch:72%;font-weight:850;font-size:clamp(24px,2.5vw,38px);line-height:1.12}
+.calc{grid-area:calc;background:var(--foam);padding:30px;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;align-content:start}
+.calc>h3,.calc>.out,.calc>.small{grid-column:1/-1}
+.calc label{display:block;font-weight:700;font-size:15px;margin-top:14px}
+.calc input{display:block;width:100%;height:54px;margin-top:6px;border:2px solid var(--navy);border-radius:3px;background:#fff;padding:0 12px;font-stretch:75%;font-weight:800;font-size:27px}
+.calc small{display:block;font-weight:500;font-size:13px;margin-top:4px;color:var(--ink-soft)}
+.out{margin:20px 0 10px;background:var(--navy);color:#fff;padding:18px 20px;min-height:96px}
+.out p:first-child{font-stretch:72%;font-weight:850;font-size:30px;line-height:1.12}
+.out p+p{margin-top:8px;font-size:17px}
+.out p.empty{font-stretch:100%;font-weight:600;font-size:16px}
+.invest-end{grid-area:end;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.invest-end .note{opacity:1}
+
+/* s09: in use */
+.inuse{background:var(--abyss);color:#fff}
+.inuse .intro{padding:clamp(56px,6vw,96px) var(--pad) 36px}
+.inuse h2{max-width:18em}
+.inuse .body{color:var(--mist)}
+.mosaic{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:340px 420px;grid-template-areas:"a b b" "a c d";gap:4px}
+.mosaic>*{width:100%;height:100%;object-fit:cover;min-width:0;min-height:0}
+.m1{grid-area:a;object-position:50% 40%}
+.m2{grid-area:b}
+.m2 video{aspect-ratio:auto;position:absolute;inset:0}
+.m3{grid-area:c;object-position:50% 35%}
+.m4{grid-area:d;object-position:50% 25%}
+
+/* s10: steps */
+.after{background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:0 48px;padding-left:var(--pad)}
+.after .intro{padding:clamp(56px,6vw,96px) 0}
+.after h2{font-size:clamp(38px,4vw,62px)}
+.after .btn{margin-top:28px}
+.steps{counter-reset:s;padding:clamp(56px,6vw,96px) 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 28px 70px;min-height:96px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-content:center;font-weight:850;font-size:20px;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:48px;bottom:0;border-left:4px solid var(--mint)}
+.steps h3{padding-top:2px}
+.steps p{margin-top:5px;font-size:16px}
+.after figure{position:relative;min-height:520px}
+.after figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.after figure .note{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;padding:14px 20px;opacity:1}
+
+/* s11: breeders, short side entrance */
+.breeders{background:var(--pale);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center;gap:48px;padding:40px var(--pad)}
+.breeders>img{width:100%;height:340px;object-fit:cover;object-position:50% 35%}
+.breeders h2{font-size:clamp(34px,3.4vw,52px)}
+.breeders>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:end}
+.breeders>div>*{grid-column:1}
+.breeders>div>.btn{grid-column:2;grid-row:1/span 3}
+
+/* s12 */
+.questions{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);background:var(--foam)}
+.notfor{background:var(--navy);color:#fff;padding:clamp(56px,6vw,96px) var(--pad)}
+.notfor h2{font-size:clamp(38px,4vw,62px)}
+.notfor .body{color:var(--mist)}
+.notfor h3{margin:34px 0 6px;color:var(--coral)}
+.notfor li{position:relative;padding:15px 0 15px 38px;border-top:1px solid rgba(255,255,255,.28);font-stretch:80%;font-weight:700;font-size:22px;line-height:1.22}
+.notfor li::before,.notfor li::after{content:"";position:absolute;left:0;top:28px;width:22px;border-top:4px solid var(--coral);transform:rotate(45deg)}
+.notfor li::after{transform:rotate(-45deg)}
+.faq{padding:clamp(56px,6vw,96px) var(--pad)}
+.faq h3{padding-bottom:14px}
+details{border-top:2px solid var(--navy)}
+details:last-child{border-bottom:2px solid var(--navy)}
+summary{cursor:pointer;list-style:none;position:relative;padding:16px 44px 16px 0;font-weight:700;font-size:18px;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;border-top:3px solid var(--green-d)}
+summary::after{transform:rotate(90deg)}
+details[open] summary::after{transform:none}
+details p{padding:0 44px 20px 0;max-width:38em}
+
+/* s13: closing scene and the only form */
+.enquiry{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:clamp(56px,7vw,112px) var(--pad)}
+.scene{display:flex;flex-direction:column}
+.scene h2{font-size:clamp(40px,4.6vw,72px)}
+.scene .body{color:var(--mist)}
+.scene img{width:100%;flex:1 1 0px;min-height:360px;height:0;object-fit:cover;object-position:50% 62%;margin-top:32px}
+.formwrap{background:var(--foam);color:var(--navy);align-self:start}
+form{padding:32px 34px 28px;display:grid;gap:15px}
+form h3{font-size:24px}
+form label{display:grid;gap:5px;font-weight:700;font-size:14.5px;min-width:0}
+form input:not([type=radio]),form select,form textarea{width:100%;min-width:0;border:2px solid var(--navy);border-radius:3px;background:#fff;min-height:50px;padding:8px 12px;font-weight:500;font-size:17px}
+.error{margin-top:6px;font-weight:700;font-size:14px;line-height:1.35;color:#a8200d}
+form input[aria-invalid=true]{border-color:#a8200d;border-width:3px}
+.fallback{background:var(--pale);padding:16px;display:grid;gap:10px;justify-items:start;font-size:15px;overflow-wrap:anywhere}
+.fallback .btn{min-height:48px;font-size:16px}
+.done:empty{display:none}
+.done{font-weight:700}
+.reply{padding:0 34px 28px;display:grid;gap:10px}
+.reply h3{font-size:19px}
+.reply ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+textarea{resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.topics{border:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.topics legend{font-weight:700;font-size:14.5px;margin-bottom:7px}
+.topics label{display:flex;align-items:center;gap:10px;min-height:50px;border:2px solid var(--navy);border-radius:3px;padding:6px 12px;cursor:pointer;font-size:15px;line-height:1.2}
+.topics label:has(input:checked){background:var(--navy);color:#fff}
+.topics input{accent-color:var(--coral);width:18px;height:18px;flex:none}
+form .btn{min-height:58px;font-size:18px}
+.direct{background:var(--coral);padding:22px 34px;display:flex;flex-direction:column;align-items:flex-start}
+.direct p{font-weight:700}
+.direct a{min-height:44px;display:flex;align-items:center;overflow-wrap:anywhere;text-underline-offset:4px}
+.direct .big{font-stretch:70%;font-weight:900;font-size:44px;text-decoration:none}
+
+.bar{display:none}
+.bar.off{visibility:hidden;transform:translateY(100%)}
+
+@media (min-width:1101px){
+  .hero{height:auto;min-height:calc(100svh - var(--top));grid-template-rows:auto minmax(min-content,1fr) auto}
+  .hero-film{min-height:0}
+  .hero-title h1{font-size:min(clamp(44px,5.7vw,96px),9.6svh)}
+  .hero-say{padding-left:32px;padding-right:clamp(24px,3vw,64px)}
+  .hero-say .btn{padding-left:20px;padding-right:20px}
+}
+@media (min-width:1101px) and (max-height:880px){
+  .hero-title{padding-top:12px;padding-bottom:14px}
+  .hero-say{gap:10px;padding-top:14px;padding-bottom:14px}
+  .hero-say .body{font-size:17px}
+  .proofs li{font-size:clamp(18px,2.9svh,25px);padding:6px 0}
+  .hero-say .note{font-size:13px}
+  .waterline video{height:56px}
+  .path a{min-height:76px;padding-top:10px;padding-bottom:10px}
+}
+@media (max-width:1500px){.origin{display:none}}
+@media (max-width:1300px){.contact a.mail{display:none}}
+@media (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "film" "say" "water";min-height:0}
+  .hero-film{height:clamp(236px,44vw,500px);min-height:0}
+  .hero-say{padding:22px var(--pad) 26px}
+  .path{grid-template-columns:1fr 1fr}
+  .path a:nth-child(odd){padding-left:var(--pad)}
+  .scenes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 16px}
+  .scenes li:first-child{grid-column:1/-1}
+  .scenes li:nth-child(n){padding-top:0}
+  .chamber{grid-template-columns:minmax(0,1fr)}
+  .chamber-photo{min-height:0;height:clamp(420px,96vw,700px)}
+  .between-media{grid-template-columns:minmax(0,1fr)}
+  .panel-photo{display:none}
+  .times,.auto{grid-column:1/-1}
+  .specs{grid-template-columns:minmax(0,1fr)}
+  .build{grid-column:1}
+  .ranges{order:0}
+  .room{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "photo" "form" "result"}
+  .room-result{padding-left:var(--pad)}
+  .price{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "photo" "config" "sum"}
+  .sum{position:static}
+  .after{grid-template-columns:minmax(0,1fr);padding-left:0}
+  .after .intro{padding:56px var(--pad) 32px}
+  .steps{padding:0 var(--pad) 28px}
+  .after figure{min-height:440px}
+  .questions,.enquiry{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  :root{--top:58px}
+  html{scroll-padding-top:0}
+  body{font-size:16px;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+  .top{position:relative;gap:10px}
+  .logo img{height:25px}
+  .contact .btn,.contact a.mail{display:none}
+  .tel{font-size:23px}
+  h1{font-size:clamp(38px,10.4vw,58px);line-height:.95}
+  h2,.chamber h2,.after h2,.notfor h2,.scene h2{font-size:clamp(38px,10.4vw,54px)}
+  .breeders h2{font-size:34px}
+  .hero-title{padding:11px var(--pad) 13px}
+  .hero-title .eyebrow{font-size:13px;line-height:1.3;margin-bottom:7px}
+  .hero-film{height:clamp(200px,23svh,360px)}
+  .hero-film figcaption{font-size:12.5px;padding:7px 12px 7px var(--pad);max-width:100%}
+  .hero-film figcaption b{font-size:14px}
+  .pause{top:8px;right:8px}
+  .hero-say{gap:14px;padding-top:18px}
+  .hero-say .buy{align-self:stretch;flex-direction:column;align-items:stretch;gap:8px}
+  .hero-say .proofs{order:2}
+  .hero-say .note{order:3}
+  .hero-price{display:flex;align-items:baseline;gap:10px}
+  .hero-price small{max-width:none}
+  .hero-price b{font-size:26px}
+  .waterline video{height:64px}
+  .path a{padding:12px 12px 14px;min-height:104px}
+  .scenes{grid-template-columns:minmax(0,1fr);margin-top:34px}
+  .scenes img,.scenes li:nth-child(n) img{height:auto;aspect-ratio:4/3}
+  .scenes li:nth-child(3) img{object-position:50% 60%}
+  .extras{grid-template-columns:1fr}
+  .draw .dim text{font-size:32px}
+  .between{gap:24px 0}
+  .times li{font-size:17px;padding:18px}
+  .ranges dd{font-size:clamp(52px,15vw,76px)}
+  .ranges dl div{grid-template-columns:minmax(0,1fr)}
+  .ranges dd,.ranges dd.extra{text-align:left}
+  .build ul{grid-template-columns:1fr}
+  .field{grid-template-columns:minmax(0,1fr) 140px}
+  .plan{flex:none;height:330px;min-height:0}
+  .room-result{padding-top:12px}
+  .room-result .btn,.sum .btn,.invest-end .btn{align-self:stretch}
+  .room-photo{min-height:0}
+  .room-photo img{position:static;height:340px}
+  .room-photo .note{position:static;padding:16px var(--pad);max-width:none}
+  .price-photo{height:240px}
+  .groups{grid-template-columns:minmax(0,1fr)}
+  .groups:not(.open) fieldset:not(.inside){display:none}
+  .more{display:block;width:100%;min-height:52px;margin-top:14px;background:none;border:2px solid rgba(255,255,255,.55);border-radius:4px;color:#fff;font-weight:800}
+  .sum{padding:22px 18px}
+  .total{font-size:62px}
+  .calc{padding:20px 18px;grid-template-columns:minmax(0,1fr)}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:230px 300px 300px;grid-template-areas:"b b" "a a" "c d"}
+  .breeders{grid-template-columns:minmax(0,1fr);gap:24px}
+  .breeders>img{height:300px}
+  .breeders>div{grid-template-columns:minmax(0,1fr)}
+  .breeders>div>.btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:22px}
+  .scene img{flex:none;height:300px;min-height:0}
+  form{padding:24px 16px}
+  .two,.topics{grid-template-columns:minmax(0,1fr)}
+  .direct{padding:20px 16px}
+  .reply{padding:0 16px 24px}
+  .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--foam);padding:8px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 14px rgba(0,26,41,.35)}
+  .bar-price{display:flex;align-items:baseline;gap:10px;white-space:nowrap;overflow:hidden;margin-bottom:7px}
+  .bar-price b{font-stretch:70%;font-weight:900;font-size:25px;line-height:1;font-variant-numeric:tabular-nums}
+  .bar-price small{font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+  .bar-buttons{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px}
+  .bar .btn{min-height:48px;padding:0 8px}
+  .bar .btn-line{border-color:var(--navy)}
+}
+
+
+.cep{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;max-width:38em}
+.cep li{position:relative;padding:2px 0 2px 22px;font-size:16.5px;line-height:1.4;font-weight:600;text-wrap:pretty}
+.cep li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;background:var(--coral);border-radius:2px}
+.cep li.on{background:rgba(249,134,106,.22);border-radius:6px;padding-top:8px;padding-bottom:8px;padding-right:12px}
+.cep li.on::before{left:8px;top:1.1em}.cep li.on{padding-left:28px}
+.cep-a{display:block;height:0;scroll-margin-top:104px}
+@media (max-width:760px){.cep li{font-size:15px}.cep-a{scroll-margin-top:76px}}
+</style>
+</head>
+<body><div class="hub-bar" style="padding:8px 16px;background:#fff4da;font:600 14px/1.5 -apple-system,system-ui,sans-serif;color:#17231f"><a href="../index.html" style="color:#145c46">← Hub home</a> · Page version 5 (draft). Buttons open an email to Petopo.</div>
+<header class="top">
+  <a class="logo" href="#start"><img src="assets/logo_navy.svg" alt="Petopo" width="134" height="34"></a>
+  <span class="origin">Underwater treadmills designed and made in Poland</span>
+  <div class="contact">
+    <a class="tel" href="tel:+48459185588">+48 459 185 588</a>
+    <a class="mail" href="mailto:jakub.r@health.petopo.com">jakub.r@health.petopo.com</a>
+    <a class="btn btn-navy" href="#enquiry" data-topic="fit">Ask if it suits your facility</a>
+  </div>
+</header>
+<main>
+<section class="hero" id="start" aria-labelledby="h1">
+  <div class="hero-title">
+    <p class="eyebrow">Canine underwater treadmill for veterinary clinics and rehabilitation centres</p>
+    <h1 id="h1">An underwater treadmill that lets your physiotherapist correct a patient’s gait by hand</h1>
+  </div>
+  <figure class="hero-film">
+    <video src="assets/inside.mp4" poster="assets/inside_poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="Video: a person inside the dry treadmill chamber towels down a dog"></video><button class="pause" type="button">Pause</button>
+    <figcaption><b>There is room for a person inside</b>A person in the dry chamber towels down a dog.</figcaption>
+  </figure>
+  <div class="hero-say">
+    <p class="body">The therapist can step into the chamber, give manual therapy and observe the patient’s responses as they happen.</p>
+    <ul class="proofs"><li>Therapist access comes as standard on the base model</li><li>For dogs weighing up to 90 kg</li></ul>
+    <div class="buy"><a class="btn btn-coral" href="#enquiry" data-topic="fit">Ask if it suits your facility</a><p class="hero-price"><b>PLN 180,000</b><small>base model, net · Polish list price</small></p></div>
+    <p class="note">At the initial consultation, we discuss the space in your treatment room and the installation requirements.</p>
+  </div>
+  <div class="waterline">
+    <video src="assets/waterline.mp4" poster="assets/waterline_poster.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <nav class="path"><a href="#room"><b>Room check</b><small>Will it fit your treatment room?</small></a><a href="#price"><b>Price and options</b><small>PLN 180,000, base model, net · Polish list price</small></a><a href="#enquiry" data-topic="lease"><b>Ask for a leasing calculation</b><small>Can we lease it?</small></a><a href="#enquiry" data-topic="fit"><b>Your enquiry</b><small>+48 459 185 588</small></a></nav>
+  </div>
+</section>
+<section class="moments" aria-labelledby="h-s02">
+  <div class="intro"><span class="cep-a" id="referred-patients"></span><span class="cep-a" id="competitor-nearby"></span><p class="eyebrow">In the treatment room</p><h2 id="h-s02">Can your therapist reach the patient when the gait needs correcting mid-walk?</h2><p class="body">Before you compare treadmills, talk through three moments from a water session with your team.</p><ul class="cep"><li data-cep="referred-patients" data-chip="Referring patients out">Referring patients out for water therapy? With this treadmill, your team can run those sessions in-house.</li><li data-cep="competitor-nearby" data-chip="Competitor nearby">A nearby practice offers water sessions? This treadmill lets your therapist give manual therapy inside it.</li></ul></div>
+  <ul class="scenes"><li><img src="assets/p21.jpg" alt="" width="2000" height="1333" loading="lazy"><div><h3>First session</h3><p>the patient is unsure in the water. Who is close enough to offer reassurance?</p></div></li><li><img src="assets/p2.jpg" alt="" width="1400" height="1400" loading="lazy"><div><h3>Mid-walk</h3><p>the movement pattern needs correcting. Can your therapist do it by hand, there and then?</p></div></li><li><img src="assets/p13.jpg" alt="" width="1006" height="1500" loading="lazy"><div><h3>A change in response</h3><p>the patient starts to move differently. Can your therapist observe it up close?</p></div></li></ul>
+</section>
+<section class="chamber" aria-labelledby="h-s03">
+  <figure class="chamber-photo"><img src="assets/p10.jpg" alt="A person inside the dry treadmill chamber with a dog" width="1333" height="2000" loading="lazy"><figcaption>There is room for a person in the chamber, shown here without water.</figcaption></figure>
+  <div class="chamber-text">
+    <p class="eyebrow">Inside the chamber</p><h2 id="h-s03">See what your therapist can do inside, and how much room there is</h2><p class="body">A physiotherapist or handler can get into the treadmill with the patient, give manual therapy, support a correct movement pattern and observe the response. Having someone alongside helps the patient feel more secure and adapt to working in water.</p>
+    <svg class="draw" viewBox="0 0 690 619" role="img" aria-label="Working chamber (length × width × height): 2100 × 800 × 854 mm. Belt: 1700 × 450 mm">
+  <rect class="shell" x="70" y="52" width="600.0" height="228.6" rx="6"/>
+  <rect class="belt" x="127.1" y="102.0" width="485.7" height="128.6"/>
+  <rect class="shell" x="70" y="358.6" width="600.0" height="244.0" rx="6"/>
+  <path class="wave" d="M78 475.7q37.5 -14 75.0 0t75.0 0t75.0 0t75.0 0t75.0 0t75.0 0t75.0 0t59.0 0"/>
+  <g class="dim"><path d="M70 36H670.0M70 29v14M670.0 29v14"/><text x="370.0" y="26" text-anchor="middle">2100 mm</text><path d="M52 52V280.57142857142856M45 52h14M45 280.57142857142856h14"/><text transform="translate(41 166.28571428571428) rotate(-90)" text-anchor="middle">800 mm</text><path d="M52 358.57142857142856V602.5714285714286M45 358.57142857142856h14M45 602.5714285714286h14"/><text transform="translate(41 480.57142857142856) rotate(-90)" text-anchor="middle">854 mm</text><path d="M127.14285714285714 174.28571428571428H612.8571428571428M127.14285714285714 167.28571428571428v14M612.8571428571428 167.28571428571428v14"/><text x="369.99999999999994" y="164.28571428571428" text-anchor="middle">1700 × 450 mm</text></g>
+</svg>
+    <dl class="sizes"><div><dt>Working chamber (length × width × height)</dt><dd>2100 × 800 × 854 mm</dd></div><div><dt>Belt</dt><dd>1700 × 450 mm</dd></div><div><dt>Whole unit with ramps</dt><dd>3288 × 910 × 1134 mm</dd></div></dl>
+    <ul class="extras"><li><b>Therapist’s seat</b><span>optional, PLN 600 net</span></li><li><b>Therapist’s side platform</b><span>optional, PLN 2,500 net</span></li></ul>
+    <a class="btn btn-navy" href="#enquiry" data-topic="fit">Ask about your largest patient</a>
+    <p class="note">Treating large patients? Tell us their size. We will check with you whether there is room for both patient and therapist, and whether you need the seat or the platform.</p>
+  </div>
+</section>
+<section class="between" aria-labelledby="h-s04">
+  <div class="intro"><span class="cep-a" id="treadmill-failing"></span><p class="eyebrow">Between patients</p><h2 id="h-s04">Cut the manual jobs between one patient and the next</h2><p class="body">Every minute your therapist spends on valves and water levels is a minute away from patients. One touchscreen controls the water and the belt, and the unit brings the water to the level you set.</p><ul class="cep"><li data-cep="treadmill-failing" data-chip="Treadmill breaking down">Treadmill keeps breaking down? Petopo’s remote diagnostics can resolve some problems without a service visit.</li></ul></div>
+  <div class="between-media">
+    <figure class="clip"><video src="assets/panel_fill.mp4" poster="assets/panel_fill_poster.jpg" muted loop playsinline preload="none" aria-label="Control panel and filling."></video><button class="pause" type="button">Pause</button><figcaption>Control panel and filling.</figcaption></figure>
+    <img class="panel-photo" src="assets/p27.jpg" alt="" width="1000" height="1500" loading="lazy">
+  </div>
+  <ul class="times"><li>Emptying the treadmill and refilling it with water from the storage tank: <strong>4–5 minutes</strong> at most</li><li>Fresh water takes longer: filling the storage tank takes about <strong>30–50 minutes</strong>, depending on water pressure. Draining it to waste takes about <strong>5–6 minutes</strong></li></ul>
+  <ul class="auto"><li>7″ touchscreen, automatic valve control and water level sensors</li><li>Bag filter and UV lamp</li><li>The belt lifts automatically for cleaning, and reminders show when cleaning and filter changes are due</li><li>Remote diagnostics: some problems can be identified and resolved without a service visit</li></ul>
+  <p class="note">The 4–5 minute figure is for water already in the storage tank, not a fresh fill.</p>
+</section>
+<section class="specs" aria-labelledby="h-s05">
+  <div class="intro"><span class="cep-a" id="injury-before-competition"></span><p class="eyebrow">Patients and specifications</p><h2 id="h-s05">Which of your patients could use it?</h2><p class="body">Here are the uses and figures for your vets and physiotherapists to weigh up.</p><ul class="cep"><li data-cep="injury-before-competition" data-chip="Injury before competing">Treating sporting patients injured before a competition? This treadmill offers dry or in-water training.</li></ul></div>
+  <div class="who"><h3>Who it is for</h3><ul><li>Post-operative rehabilitation</li><li>Orthopaedic and neurological cases</li><li>Senior and overweight patients</li><li>Training for sporting dogs</li></ul><img src="assets/p16.jpg" alt="" width="1133" height="1700" loading="lazy"></div>
+  <div class="ranges"><h3>Specifications</h3><dl><div><dt>Dog weight <span>up to</span></dt><dd>90 kg</dd></div><div><dt>Belt speed <span>up to</span></dt><dd>12 km/h</dd></div><div><dt>Water depth <span>up to</span></dt><dd>60 cm</dd></div><div><dt>Water system</dt><dd>1,500 l</dd></div><div><dt>Water temperature <span>up to</span></dt><dd>35 °C</dd><dd class="extra">(ask whether your configuration needs the heat pump for this)</dd></div></dl></div>
+  <div class="build"><h3>Construction</h3><ul><li>Dry or in-water training in one unit</li><li>Stainless steel; designed and made in Poland</li></ul></div>
+  <p class="note">These show what the unit is intended for, not what treatment results to expect.</p>
+</section>
+<section class="room" aria-labelledby="h-s06">
+  <div class="intro"><span class="cep-a" id="larger-premises"></span><p class="eyebrow">Room check</p><h2 id="h-s06">Check your room before you ask for a price</h2><p class="body">Enter three measurements and tick what the room already has. If anything is too small or missing, the result says so. Whether you send it to us is up to you.</p><ul class="cep"><li data-cep="larger-premises" data-chip="Bigger premises">Moving to bigger premises? For this treadmill, plan at least a 4500 × 3700 mm room and a 900 mm doorway.</li></ul></div>
+  <div class="room-form" id="room">
+    <h3>Will it fit your treatment room?</h3>
+    <div class="fields"><label class="field"><span>Room length, mm<small>Stated minimum: 4500 mm</small></span><input id="len" type="number" inputmode="numeric" min="0" step="10"></label><label class="field"><span>Room width, mm<small>Stated minimum: 3700 mm</small></span><input id="wid" type="number" inputmode="numeric" min="0" step="10"></label><label class="field"><span>Doorway width, mm<small>Stated minimum: 900 mm</small></span><input id="door" type="number" inputmode="numeric" min="0" step="10"></label></div>
+    <fieldset class="ticks"><legend>Tick what the room already has</legend><label><input type="checkbox" data-tick="water"><span>Water supply ending in a quick-release coupling</span></label><label><input type="checkbox" data-tick="drain"><span>3″ waste drain no more than 30 cm from the treadmill</span></label><label><input type="checkbox" data-tick="gully"><span>25 × 25 cm floor gully by the water treatment system</span></label><label><input type="checkbox" data-tick="power"><span>50 Hz / 16 A supply with an earthed socket by the control panel</span></label></fieldset>
+  </div>
+  <div class="room-result">
+    <div class="plan" id="plan"><svg id="svg" role="img" aria-label="Stated minimum: room 4500 × 3700 mm, doorway 900 mm"></svg></div>
+    <p class="key"><span class="min">Stated minimum: room 4500 × 3700 mm, doorway 900 mm</span><span class="you" id="youkey" hidden>Your room</span></p>
+    <p class="verdict" id="verdict" role="status" data-s=""></p>
+    <a class="btn btn-navy" href="#enquiry" data-topic="fit">Send us your room details</a>
+    <p class="small">Your measurements and ticks are added to your enquiry.</p>
+  </div>
+  <figure class="room-photo"><img src="assets/p26.jpg" alt="" width="1267" height="1900" loading="lazy"><p class="note">Weight without water: treadmill 250 kg, water system 200 kg.</p></figure>
+</section>
+<section class="price" aria-labelledby="h-s07">
+  <div class="intro"><span class="cep-a" id="new-practice"></span><p class="eyebrow">Price and options</p><h2 id="h-s07">Start with the base model, then add the options you need</h2><p class="body">The base model is PLN 180,000 net. Nothing is ticked for you: add what your clinic will use, and the total updates as you go.</p><ul class="cep"><li data-cep="new-practice" data-chip="Starting a practice">Starting a practice? Therapist access comes as standard on the base model.</li></ul></div>
+  <figure class="price-photo"><img src="assets/p30.jpg" alt="" width="1000" height="1500" loading="lazy"></figure>
+  <div class="config" id="price">
+    <h3>Build your configuration</h3>
+    <div class="base"><p><b>Base model</b><em>PLN 180,000 net</em></p><ul><li>Base model: stainless steel, automatic control, 7″ touchscreen</li><li>Therapist can step into the chamber</li><li>Dry and in-water training</li></ul></div>
+    <div class="groups" id="groups"><fieldset class="inside"><legend>For the therapist inside</legend><label class="opt"><input type="checkbox" data-opt="seat" data-p="600"><span>Therapist’s seat</span><em>+ PLN 600</em></label><label class="opt"><input type="checkbox" data-opt="platform" data-p="2500"><span>Therapist’s side platform</span><em>+ PLN 2,500</em></label></fieldset><fieldset><legend>For the session</legend><label class="opt"><input type="checkbox" data-opt="incline" data-p="10000"><span>4% incline</span><em>+ PLN 10,000</em></label><label class="opt"><input type="checkbox" data-opt="river" data-p="8000"><span>Artificial river</span><em>+ PLN 8,000</em></label><label class="opt"><input type="checkbox" data-opt="massage" data-p="4500"><span>Water massage</span><em>+ PLN 4,500</em></label><label class="opt"><input type="checkbox" data-opt="spa" data-p="4500"><span>Spa option</span><em>+ PLN 4,500</em></label><label class="opt"><input type="checkbox" data-opt="bar" data-p="2500"><span>Suspension bar</span><em>+ PLN 2,500</em></label></fieldset><fieldset><legend>For the water</legend><label class="opt"><input type="checkbox" data-opt="heat" data-p="5000"><span>Heat pump</span><em>+ PLN 5,000</em></label><label class="opt"><input type="checkbox" data-opt="ozone" data-p="15000"><span>Ozone generator</span><em>+ PLN 15,000</em></label><label class="opt"><input type="checkbox" data-opt="bio" data-p="4000"><span>Additional biological filter</span><em>+ PLN 4,000</em></label></fieldset><fieldset><legend>For your room</legend><label class="opt"><input type="checkbox" data-opt="walk" data-p="8000"><span>Walk-through version</span><em>+ PLN 8,000</em></label><label class="opt"><input type="checkbox" data-opt="ral" data-p="3000"><span>RAL colour</span><em>+ PLN 3,000</em></label><label class="opt"><input type="checkbox" data-opt="custom" data-p="0" data-custom=1><span>Custom build</span><em>priced individually</em></label></fieldset></div>
+    <button class="more" type="button" aria-expanded="false" aria-controls="groups">Show all options</button>
+  </div>
+  <div class="sum">
+    <p class="label">Total, net</p>
+    <p class="total" aria-live="polite" data-total></p>
+    <p class="count" data-count></p>
+    <a class="btn btn-coral" href="#enquiry" data-topic="quote">Request a quote for this configuration</a>
+    <p class="lease">Prefer to spread the cost? Ask whether leasing can be arranged in your country.</p>
+    <a class="btn btn-ghost" href="#enquiry" data-topic="lease">Ask for a leasing calculation</a>
+    <p class="terms">The total adds the base model and the options you tick, at Polish list prices for 2026 in PLN, net of VAT. Your price for Sweden is set in your quote.</p>
+  </div>
+</section>
+<section class="invest" aria-labelledby="h-s08">
+  <div class="intro"><span class="cep-a" id="test-before-investing"></span><p class="eyebrow">The investment</p><h2 id="h-s08">Yes, it is a major investment. So work it out in sessions</h2><p class="body">Divide the price by what one session brings in. That tells you how many sessions it takes for revenue to equal the price. Use your own fee and weekly bookings.</p><ul class="cep"><li data-cep="test-before-investing" data-chip="Unsure of demand">Unsure of demand? Count how many sessions, at your own fee, add up to this treadmill’s price.</li></ul></div>
+  <div class="calc">
+    <h3>Count the sessions</h3>
+    <label>Price of your configuration, PLN net<input id="c-price" type="number" inputmode="numeric" min="0" step="100"></label>
+    <label>Your revenue per session, PLN<input id="c-fee" type="number" inputmode="numeric" min="0" step="10"><small>Polish example: 200</small></label>
+    <label>Sessions per week<input id="c-week" type="number" inputmode="numeric" min="0" step="1"><small>Examples: 5 or 15</small></label>
+    <div class="out" role="status"><p id="c-sessions"></p><p id="c-months"></p></div>
+    <p class="small">One month is counted as four weeks.</p>
+  </div>
+  <ul class="ledger"><li>Example fee: PLN 200 a session (our Polish example)</li><li>PLN 180,000 ÷ PLN 200 = 900 sessions</li><li>15 sessions a week (60 a month, PLN 12,000 revenue): 15 months until revenue equals the price</li><li>5 sessions a week (20 a month, PLN 4,000 revenue): 45 months until revenue equals the price</li></ul>
+  <div class="invest-end"><p class="note">Revenue only, not profit. Staff time, water, power, servicing and finance costs are left out, so this does not show when the purchase pays for itself.</p><a class="btn btn-navy" href="#enquiry" data-topic="lease">Ask for a leasing calculation</a></div>
+</section>
+<section class="inuse" aria-labelledby="h-s09">
+  <div class="intro"><p class="eyebrow">In use</p><h2 id="h-s09">See it in use with Polish fire service dogs, then weigh it up for your clinic</h2><p class="body">These photos show the unit with fire service dogs and the people who work with them.</p></div>
+  <div class="mosaic">
+    <img class="m1" src="assets/p19.jpg" alt="A fire service dog at the treadmill" width="1467" height="2200" loading="lazy">
+    <figure class="clip m2"><video src="assets/fire_dog.mp4" poster="assets/fire_dog_poster.jpg" muted loop playsinline preload="none" aria-label="The treadmill with a fire service dog"></video><button class="pause" type="button">Pause</button><figcaption>The treadmill with a fire service dog</figcaption></figure>
+    <img class="m3" src="assets/p4.jpg" alt="" width="1133" height="1700" loading="lazy">
+    <img class="m4" src="assets/p14.jpg" alt="A person in fire service uniform beside the treadmill" width="1133" height="1700" loading="lazy">
+  </div>
+</section>
+<section class="after" aria-labelledby="h-s10">
+  <div class="intro"><p class="eyebrow">After you enquire</p><h2 id="h-s10">Start with a fit check. The answer may be no</h2><p class="body">At the initial consultation, we discuss the space in your treatment room and the installation requirements.</p><a class="btn btn-navy" href="#enquiry" data-topic="fit">Request a fit check</a></div>
+  <ol class="steps"><li><h3>Fit check</h3><p>your room, connections and patient profile</p></li><li><h3>Configuration</h3><p>the options that match how you will use it</p></li><li><h3>Installation and team training</h3><p>our reply addresses both for your country</p></li><li><h3>Several sites</h3><p>pilot it at one first, then decide whether to extend it</p></li></ol>
+  <figure><img src="assets/p28.jpg" alt="" width="1133" height="1700" loading="lazy"></figure>
+</section>
+<section class="breeders" aria-labelledby="h-s11">
+  <img src="assets/p9.jpg" alt="" width="1000" height="1500" loading="lazy">
+  <div><p class="eyebrow">For dog breeders</p><h2 id="h-s11">Breeding dogs? Ask whether it suits your kennel</h2><p class="body">A handler can get into the treadmill with the dog, which helps the dog adapt. Breeders can use it for conditioning, preparation for shows or work, and recovery.</p><a class="btn btn-navy" href="#enquiry" data-topic="fit" data-type="breeder">Ask as a dog breeder</a></div>
+</section>
+<section class="questions" aria-labelledby="h-s12">
+  <div class="notfor">
+    <p class="eyebrow">Suitability</p><h2 id="h-s12">Find any deal-breakers before you enquire</h2><p class="body">It is better to know now than after you have a quote.</p>
+    <h3>When it is not for you</h3>
+    <ul><li>Not suitable if the room is smaller than 4500 × 3700 mm or the doorway narrower than 900 mm</li><li>Not suitable without a water supply and a waste drain</li><li>Not suitable for dogs over 90 kg</li><li>If your decision depends on efficacy studies, ask us first: this page cites none for this unit</li></ul>
+  </div>
+  <div class="faq"><h3>Questions and answers</h3><details><summary>Can a therapist or handler get into the treadmill with the patient?</summary><p>Yes. The design lets a person get inside, give manual therapy, support a correct movement pattern and observe how the patient responds.</p></details><details><summary>What size of patient can use it?</summary><p>Dogs weighing up to 90 kg. For large patients, tell us their size so that we can check with you whether there is room for both patient and therapist.</p></details><details><summary>We would have to prepare a room. Is it worth enquiring yet?</summary><p>Yes: the room is the first thing to settle. Check your measurements and connections above, then tell us what you have and what is missing.</p></details><details><summary>How long do draining and filling take?</summary><p>Emptying the treadmill and refilling it from the storage tank takes 4–5 minutes at most. Filling the tank with fresh water takes about 30–50 minutes, depending on water pressure, and draining it to waste about 5–6 minutes.</p></details><details><summary>How are cleaning and water treatment handled?</summary><p>The system has a bag filter and a UV lamp. The belt lifts automatically for cleaning, and reminders show when cleaning and filter changes are due.</p></details><details><summary>What is in the base model, and what costs extra?</summary><p>The base model is built from stainless steel, has automatic control and a 7″ touchscreen, and lets a therapist step inside. Twelve options are priced separately in the configurator, and custom builds are priced individually.</p></details><details><summary>What would it cost in Sweden?</summary><p>The Polish list price of the base model is PLN 180,000 net of VAT. Your price for Sweden is set in your quote.</p></details><details><summary>Can we lease it?</summary><p>Ask for a calculation for your configuration. Our reply covers whether leasing can be arranged in your country.</p></details><details><summary>Who delivers, installs and services it in Sweden?</summary><p>Our reply to your enquiry covers this for your country, along with team training, spare parts and warranty terms.</p></details><details><summary>Can we see it before deciding?</summary><p>Choose “A demonstration” in your enquiry and tell us where you are based. We will reply with what can be arranged.</p></details></div>
+</section>
+<section class="enquiry" aria-labelledby="h-s13">
+  <div class="scene">
+    <p class="eyebrow">Your enquiry</p><h2 id="h-s13">Picture the first session in your clinic, then ask whether it fits</h2><p class="body">You set the water and the belt on the panel. Your physiotherapist steps into the chamber, guides the patient’s movement by hand and watches the response up close.</p>
+    <img src="assets/p32.jpg" alt="" width="1200" height="1800" loading="lazy">
+  </div>
+  <div class="formwrap" id="enquiry">
+    <form id="form" novalidate>
+      <h3>Tell us about your facility</h3>
+      <label>Facility name<input name="facility" autocomplete="organization"></label>
+      <div class="two">
+        <label>Type of facility<select name="type"><option value="vet">Veterinary clinic</option><option value="rehab">Rehabilitation centre</option><option value="breeder">Dog breeder</option><option value="other">Other</option></select></label>
+        <label>Country<input name="country" autocomplete="country-name"></label>
+      </div>
+      <div class="reach">
+        <label>Email or phone<input name="contact" autocomplete="email" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="contact-error"></label>
+        <p class="error" id="contact-error" role="alert" hidden>Please add an email address or a phone number.</p>
+      </div>
+      <fieldset class="topics"><legend>What would you like to ask about?</legend><label><input type="radio" name="topic" value="fit" checked><span>Fit for our facility</span></label><label><input type="radio" name="topic" value="quote"><span>A quote</span></label><label><input type="radio" name="topic" value="lease"><span>A leasing calculation</span></label><label><input type="radio" name="topic" value="demo"><span>A demonstration</span></label></fieldset>
+      <label>Anything we should know? (optional)<textarea name="message" rows="3" maxlength="600"></textarea></label>
+      <p class="small">Your configuration and room check are added to this enquiry.</p>
+      <button class="btn btn-coral" type="submit">Open the email with your details</button>
+      <div class="fallback" id="fallback" hidden>
+        <p>If your email app did not open, copy the message and send it to jakub.r@health.petopo.com.</p>
+        <button class="btn btn-navy" type="button" id="copy-message">Copy message</button>
+        <p class="done" id="copied" role="status"></p>
+      </div>
+      <p class="small">At the initial consultation, we discuss the space in your treatment room and the installation requirements.</p>
+    </form>
+    <div class="reply">
+      <h3>What our reply to your enquiry covers</h3>
+      <ul><li>Price for your country</li><li>Whether leasing is possible there</li><li>Delivery and installation</li><li>Team training</li><li>Servicing and spare parts</li><li>Warranty terms</li><li>Power supply and other installation requirements</li></ul>
+    </div>
+    <div class="direct">
+      <p>Or contact us directly</p>
+      <a class="big" href="tel:+48459185588">+48 459 185 588</a>
+      <a href="mailto:jakub.r@health.petopo.com">jakub.r@health.petopo.com</a>
+    </div>
+  </div>
+</section>
+</main>
+<div class="bar off">
+  <p class="bar-price"><b data-bar-total>PLN 180,000</b><small data-bar-note>base model, net · Polish list price</small></p>
+  <div class="bar-buttons">
+    <a class="btn btn-line" href="tel:+48459185588">Call</a>
+    <a class="btn btn-line" href="mailto:jakub.r@health.petopo.com">Email</a>
+    <a class="btn btn-coral" href="#enquiry" data-topic="">Enquire</a>
+  </div>
+</div>
+<script type="application/json" id="copy">{"base": 180000, "currency": "PLN ", "email": "jakub.r@health.petopo.com", "pause": "Pause", "play": "Play", "room": {"title": "Room check", "min": [4500, 3700, 900], "unit": [3288, 910], "room_length": "Room length, mm", "room_width": "Room width, mm", "doorway": "Doorway width, mm", "ticks_legend": "Tick what the room already has", "verdict_empty": "Enter your measurements to compare them with the stated minimum.", "verdict_partial": "Add all three measurements to see the result.", "verdict_ok": "Meets the stated minimum and all four connections are ticked. Other requirements still apply.", "verdict_missing": "Measurements meet the minimum. Not yet confirmed: {missing}.", "verdict_short": "Below the stated minimum: {shortfall}.", "verdict_short_longer": "longer wall {mm} mm too short", "verdict_short_shorter": "shorter wall {mm} mm too short", "verdict_short_door": "doorway {mm} mm too narrow", "ticks": {"water": "Water supply ending in a quick-release coupling", "drain": "3″ waste drain no more than 30 cm from the treadmill", "gully": "25 × 25 cm floor gully by the water treatment system", "power": "50 Hz / 16 A supply with an earthed socket by the control panel"}}, "config": {"title": "Price and options", "base": "Base model", "base_price": "PLN 180,000 net", "count_none": "Base model, no options selected", "count_one": "Base model with 1 option", "count_many": "Base model with {n} options", "count_custom": "plus a custom build, priced individually", "total_label": "Total, net", "show_all": "Show all options", "show_fewer": "Show therapist options only"}, "calc": {"result_sessions": "{sessions} sessions bring in revenue equal to this price.", "result_months": "At {weekly} sessions a week, it takes {months} months for revenue to equal this price.", "result_empty": "Enter a fee and weekly sessions to see the result."}, "form": {"f_facility": "Facility name", "f_type": "Type of facility", "f_country": "Country", "f_contact": "Email or phone", "f_topic": "What would you like to ask about?", "f_message": "Anything we should know? (optional)"}, "subject": "Petopo", "copied": "Message copied."}</script>
+<script>
+const T = JSON.parse(document.getElementById('copy').textContent);
+const $ = id => document.getElementById(id);
+const all = s => [...document.querySelectorAll(s)];
+const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => k in values ? values[k] : m);
+const pln = n => T.currency + n.toLocaleString('en-US');
+const positive = el => { const n = Number(el.value); return el.value !== '' && n > 0 ? n : null; };
+
+/* ---------- configurator ---------- */
+const boxes = all('.opt input');
+const barTotal = document.querySelector('[data-bar-total]'), barNote = document.querySelector('[data-bar-note]');
+const barStart = barTotal ? [barTotal.textContent, barNote.textContent] : null;
+let total = T.base;
+
+function configure() {
+  const on = boxes.filter(b => b.checked);
+  const priced = on.filter(b => !b.dataset.custom).length, custom = on.length > priced;
+  total = T.base + on.reduce((sum, b) => sum + Number(b.dataset.p), 0);
+  document.querySelector('[data-total]').textContent = pln(total);
+  let count = priced === 0 ? T.config.count_none : priced === 1 ? T.config.count_one : fill(T.config.count_many, { n: priced });
+  if (custom) count += ', ' + T.config.count_custom;
+  document.querySelector('[data-count]').textContent = count;
+  if (barTotal) {
+    barTotal.textContent = on.length ? pln(total) : barStart[0];
+    barNote.textContent = on.length ? T.config.total_label : barStart[1];
+  }
+  $('c-price').value = total;
+  count_sessions();
+}
+
+boxes.forEach(b => b.addEventListener('change', configure));
+
+const more = document.querySelector('.more'), groups = $('groups');
+more.addEventListener('click', () => {
+  const open = groups.classList.toggle('open');
+  more.setAttribute('aria-expanded', open);
+  more.textContent = open ? T.config.show_fewer : T.config.show_all;
+});
+
+/* ---------- sessions calculator ---------- */
+function count_sessions() {
+  const price = positive($('c-price')), fee = positive($('c-fee')), week = positive($('c-week'));
+  const a = $('c-sessions'), b = $('c-months');
+  if (!(price && fee && week)) { a.textContent = T.calc.result_empty; b.textContent = ''; a.className = 'empty'; return; }
+  const sessions = Math.ceil(price / fee);
+  const months = Math.round(sessions / (week * 4) * 10) / 10;
+  a.className = '';
+  a.textContent = fill(T.calc.result_sessions, { sessions: sessions.toLocaleString('en-US') });
+  b.textContent = fill(T.calc.result_months, { weekly: week, months: months.toLocaleString('en-US') });
+}
+['c-price', 'c-fee', 'c-week'].forEach(i => $(i).addEventListener('input', count_sessions));
+
+/* ---------- room check ---------- */
+const [MIN_L, MIN_W, MIN_D] = T.room.min;
+const dims = ['len', 'wid', 'door'].map($), ticks = all('[data-tick]');
+
+function judge() {
+  const [l, w, d] = dims.map(positive), v = $('verdict');
+  let state = '', text = T.room.verdict_empty;
+  if (l && w && d) {
+    const short = [], a = Math.max(l, w), b = Math.min(l, w);
+    if (a < MIN_L) short.push(fill(T.room.verdict_short_longer, { mm: MIN_L - a }));
+    if (b < MIN_W) short.push(fill(T.room.verdict_short_shorter, { mm: MIN_W - b }));
+    if (d < MIN_D) short.push(fill(T.room.verdict_short_door, { mm: MIN_D - d }));
+    const missing = ticks.filter(t => !t.checked).map(t => T.room.ticks[t.dataset.tick]);
+    if (short.length) { state = 'no'; text = fill(T.room.verdict_short, { shortfall: short.join('; ') }); }
+    else if (missing.length) { state = 'part'; text = fill(T.room.verdict_missing, { missing: missing.join('; ') }); }
+    else { state = 'ok'; text = T.room.verdict_ok; }
+  } else if (l || w || d) text = T.room.verdict_partial;
+  v.dataset.s = state;
+  v.textContent = text;
+}
+/* stacked layout: the verdict sits directly under the three dimension fields */
+const stacked = matchMedia('(max-width:1100px)');
+function placeVerdict() {
+  (stacked.matches ? document.querySelector('.fields') : document.querySelector('.room-result .key')).after($('verdict'));
+}
+stacked.addEventListener('change', placeVerdict);
+placeVerdict();
+
+function draw() {
+  const svg = $('svg'), box = $('plan').getBoundingClientRect(), W = box.width, H = box.height;
+  if (!W || !H) return;
+  const small = W < 560;
+  const [l, w, d] = dims.map(positive);
+  const room = (l && w) ? [Math.max(l, w), Math.min(l, w)] : null;
+  const m = small ? { l: 46, r: 14, t: 36, b: 30 } : { l: 84, r: 40, t: 70, b: 62 };
+  const spanL = Math.max(MIN_L, room ? room[0] : 0), spanW = Math.max(MIN_W, room ? room[1] : 0);
+  const k = Math.min((W - m.l - m.r) / spanL, (H - m.t - m.b) / spanW);
+  const cx = m.l + (W - m.l - m.r) / 2, cy = m.t + (H - m.t - m.b) / 2;
+  const rect = (a, b) => ({ x: cx - a * k / 2, y: cy - b * k / 2, w: a * k, h: b * k });
+  const min = rect(MIN_L, MIN_W), you = room ? rect(...room) : null, out = you || min;
+  const shownL = room ? room[0] : MIN_L, shownW = room ? room[1] : MIN_W;
+  const doorMm = d || MIN_D, dw = Math.min(doorMm * k, out.w * .8), dx = out.x + out.w * .12, by = out.y + out.h;
+  const big = small ? 24 : 48;
+  const top = Math.min(out.y, min.y) - (small ? 10 : 22), left = Math.min(out.x, min.x) - (small ? 13 : 28);
+  /* treadmill footprint with ramps */
+  const unit = rect(...T.room.unit);
+  let grid = '';
+  for (let x = cx % (500 * k); x < W; x += 500 * k) grid += `M${x} 0V${H}`;
+  for (let y = cy % (500 * k); y < H; y += 500 * k) grid += `M0 ${y}H${W}`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML =
+    `<path d="${grid}" stroke="rgba(255,255,255,.1)" fill="none"/>` +
+    `<rect x="${out.x}" y="${out.y}" width="${out.w}" height="${out.h}" fill="rgba(0,48,73,.22)"/>` +
+    `<rect x="${unit.x}" y="${unit.y}" width="${unit.w}" height="${unit.h}" rx="5" fill="#f3faf8"/>` +
+    `<text x="${cx}" y="${cy + (small ? 5 : 9)}" text-anchor="middle" font-size="${small ? 14 : 26}" style="fill:#003049">${T.room.unit.join(' × ')} mm</text>` +
+    (you ? `<rect x="${you.x}" y="${you.y}" width="${you.w}" height="${you.h}" fill="none" stroke="#fff" stroke-width="${small ? 4 : 7}"/>` : '') +
+    `<rect x="${min.x}" y="${min.y}" width="${min.w}" height="${min.h}" fill="none" stroke="#fbbb00" stroke-width="${small ? 2.5 : 4}" stroke-dasharray="${small ? '8 5' : '16 10'}"/>` +
+    `<path d="M${dx} ${by}h${dw}" stroke="#087354" stroke-width="${small ? 7 : 11}"/>` +
+    `<path d="M${dx} ${by}v${-dw}A${dw} ${dw} 0 0 1 ${dx + dw} ${by}" stroke="#fff" stroke-width="1.5" fill="none" opacity=".75"/>` +
+    `<path d="M${dx} ${by}v${-dw}" stroke="#fff" stroke-width="${small ? 3 : 5}"/>` +
+    `<text x="${dx + dw / 2}" y="${by + (small ? 20 : 40)}" text-anchor="middle" font-size="${small ? 17 : 30}">${doorMm} mm</text>` +
+    `<path d="M${out.x} ${top}h${out.w}M${out.x} ${top - 6}v12M${out.x + out.w} ${top - 6}v12" stroke="#fff" stroke-width="1.5"/>` +
+    `<text x="${cx}" y="${top - 8}" text-anchor="middle" font-size="${big}">${shownL} mm</text>` +
+    `<path d="M${left} ${out.y}v${out.h}M${left - 6} ${out.y}h12M${left - 6} ${out.y + out.h}h12" stroke="#fff" stroke-width="1.5"/>` +
+    `<text transform="translate(${left - 8} ${cy}) rotate(-90)" text-anchor="middle" font-size="${big}">${shownW} mm</text>`;
+  $('youkey').hidden = !you;
+}
+dims.forEach(i => i.addEventListener('input', () => { judge(); draw(); }));
+ticks.forEach(t => t.addEventListener('change', judge));
+new ResizeObserver(draw).observe($('plan'));
+document.fonts.ready.then(draw);
+
+/* ---------- one enquiry form; every call to action preselects its topic ---------- */
+const form = $('form');
+all('[data-topic]').forEach(a => a.addEventListener('click', () => {
+  if (a.dataset.topic) form.querySelector(`[name=topic][value=${a.dataset.topic}]`).checked = true;
+  if (a.dataset.type) form.elements.type.value = a.dataset.type;
+}));
+
+function enquiry() {
+  const f = form.elements;
+  const picked = form.querySelector('[name=topic]:checked').closest('label').textContent.trim();
+  const lines = [`${T.form.f_topic} ${picked}`];
+  const add = (label, value) => { if (value.trim()) lines.push(`${label}: ${value.trim()}`); };
+  add(T.form.f_facility, f.facility.value);
+  add(T.form.f_type, f.type.options[f.type.selectedIndex].text);
+  add(T.form.f_country, f.country.value);
+  add(T.form.f_contact, f.contact.value);
+  add(T.form.f_message.replace(/\s*\(.*\)$/, ''), f.message.value);
+
+  lines.push('', T.config.title, `${T.config.base}: ${T.config.base_price}`);
+  const chosen = boxes.filter(b => b.checked).map(b => b.closest('label').querySelector('span').textContent);
+  if (chosen.length) lines.push(chosen.join('; '));
+  lines.push(`${T.config.total_label}: ${pln(total)}`);
+  lines.push(document.querySelector('[data-count]').textContent);
+
+  const measured = dims.some(positive), ticked = ticks.filter(t => t.checked);
+  if (measured || ticked.length) {
+    lines.push('', T.room.title);
+    ['room_length', 'room_width', 'doorway'].forEach((k, i) => add(T.room[k], String(positive(dims[i]) ?? '-')));
+    ticked.forEach(t => lines.push(`[x] ${T.room.ticks[t.dataset.tick]}`));
+    if (dims.every(positive)) lines.push($('verdict').textContent);
+  }
+  /* where the visitor came from, as given in the page address */
+  const source = [...new URLSearchParams(location.search)]
+    .filter(([k]) => /^(utm_[a-z_]+|source|ref|gclid|fbclid|msclkid|li_fat_id)$/i.test(k))
+    .slice(0, 8).map(([k, v]) => `${k}=${v.slice(0, 100)}`);
+  const cep = location.hash.length > 1 && document.querySelector(`[data-cep="${CSS.escape(location.hash.slice(1))}"]`);
+  if (cep) lines.push('', `Your situation: ${cep.dataset.chip}`);
+  if (source.length) lines.push('', ...source);
+  const who = f.facility.value.trim();
+  return { subject: `${T.subject}: ${picked}${who ? ', ' + who : ''}`, body: lines.join('\r\n') };
+}
+function mailtoUrl() {
+  const m = enquiry();
+  return `mailto:${T.email}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+}
+const contact = form.elements.contact;
+const reachable = v => /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, '').length >= 6;
+function flag(bad) {
+  $('contact-error').hidden = !bad;
+  if (bad) contact.setAttribute('aria-invalid', 'true'); else contact.removeAttribute('aria-invalid');
+}
+contact.addEventListener('input', () => { if (reachable(contact.value.trim())) flag(false); });
+form.addEventListener('input', () => { $('copied').textContent = ''; });
+form.addEventListener('submit', ev => {
+  ev.preventDefault();
+  const ok = reachable(contact.value.trim());
+  flag(!ok);
+  if (!ok) { $('fallback').hidden = true; contact.focus(); return; }
+  $('copied').textContent = '';
+  $('fallback').hidden = false;
+  $('fallback').scrollIntoView({ block: 'nearest' });
+  if (!navigator.webdriver) window.location.href = mailtoUrl();  // automated tests must never open the mail app
+});
+function copyByHand(text) {
+  const box = document.createElement('textarea');
+  box.value = text; box.setAttribute('readonly', ''); box.style.cssText = 'position:fixed;opacity:0';
+  document.body.append(box); box.select();
+  const ok = document.execCommand('copy');
+  box.remove();
+  return ok;
+}
+$('copy-message').addEventListener('click', async () => {
+  const m = enquiry(), text = `${m.subject}\n\n${m.body.replace(/\r/g, '')}`;
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch { ok = copyByHand(text); }
+  if (ok) $('copied').textContent = T.copied;
+});
+
+/* ---------- video: the hero film plays at once, the others when scrolled into view; one control for all ---------- */
+const videos = all('video'), pauses = all('.pause'), inView = new Set();
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const start = v => v.play().catch(() => {});
+function setPlay(on) {
+  playing = on;
+  videos.forEach(v => { if (!on) v.pause(); else if (inView.has(v)) start(v); });
+  pauses.forEach(p => p.textContent = on ? T.pause : T.play);
+}
+pauses.forEach(p => p.addEventListener('click', () => setPlay(!playing)));
+if (!playing) { videos.forEach(v => v.removeAttribute('autoplay')); setPlay(false); }
+const watch = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) { inView.add(en.target); if (playing) start(en.target); }
+  else inView.delete(en.target);
+}), { threshold: .25 });
+videos.forEach(v => watch.observe(v));
+
+/* ---------- phone bar: out of the way while the hero button or the form is on screen, or a field is in use ---------- */
+const bar = document.querySelector('.bar'), covering = new Set();
+const typing = () => !!document.activeElement && document.activeElement.matches('input:not([type=checkbox]):not([type=radio]),select,textarea');
+const syncBar = () => bar.classList.toggle('off', covering.size > 0 || typing());
+const overlap = new IntersectionObserver(entries => {
+  entries.forEach(en => en.isIntersecting ? covering.add(en.target) : covering.delete(en.target));
+  syncBar();
+});
+[document.querySelector('.hero-say .btn'), $('enquiry')].forEach(el => overlap.observe(el));
+document.addEventListener('focusin', syncBar);
+document.addEventListener('focusout', () => setTimeout(syncBar));
+
+/* automated browsers: no click may hand mail or phone links to the operating system */
+if (navigator.webdriver) document.addEventListener('click', ev => {
+  if (ev.target.closest('a[href^="mailto:"],a[href^="tel:"]')) ev.preventDefault();
+}, true);
+
+configure();
+judge();
+draw();
+
+/* an ad link to a situation marks its sentence */
+function markSituation() {
+  document.querySelectorAll('[data-cep]').forEach(li => li.classList.toggle('on', li.dataset.cep === location.hash.slice(1)));
+}
+addEventListener('hashchange', markSituation);
+markSituation();
+/* photos above a target load late and push it away: hold the target until the visitor moves (4 s at most) */
+(function holdSituation() {
+  const t = location.hash && document.getElementById(location.hash.slice(1));
+  if (!t || !t.classList.contains('cep-a')) return;
+  const align = () => t.scrollIntoView({ behavior: 'instant', block: 'start' });
+  const watch = new ResizeObserver(align);
+  const stop = () => watch.disconnect();
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, stop, { once: true, passive: true }));
+  watch.observe(document.body);
+  document.fonts.ready.then(align);
+  addEventListener('load', () => setTimeout(align, 100), { once: true });
+  setTimeout(stop, 4000);
+})();
+</script>
+</body>
+</html>
