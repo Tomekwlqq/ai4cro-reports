@@ -174,7 +174,7 @@ function filtruj(){var q=function(s){return [].slice.call(document.querySelector
   document.getElementById('tp-pusto').hidden=!(sel&&!moje.length)}
 function wybierz(o,zapisz){sel=o;
   if(zapisz){try{localStorage.setItem('cc-filtr',o)}catch(e){}var u=new URL(location.href);if(o)u.searchParams.set('kto',o);else u.searchParams.delete('kto');history.replaceState(null,'',u.pathname+u.search+u.hash)}
-  if(o){pamietaj(o);[].forEach.call(document.querySelectorAll('.tp .akcje select'),function(s){s.value=o})}
+  [].forEach.call(document.querySelectorAll('.tp .akcje select'),function(s){s.value=o||kto()});
   uklad();czek.parentNode.open=!!o&&!!czek.querySelector('.poz:not([hidden])')}
 function uklad(){var i=0;[].slice.call(top.querySelectorAll('.poz')).concat([].slice.call(czek.querySelectorAll('.poz'))).forEach(function(p){
   i++;p.querySelector('.nr').textContent=i;(i<=20?top:czek).appendChild(p)});
